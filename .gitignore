@@ -1,6 +1,26 @@
 .env
-__pycache__
-.ipynb_checkpoints
-.langgraph_api/
-deep_research_from_scratch.egg-info/
+.env.local
+
+# Python
+__pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
+deep_research_from_scratch.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LangGraph
+.langgraph_api/
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
