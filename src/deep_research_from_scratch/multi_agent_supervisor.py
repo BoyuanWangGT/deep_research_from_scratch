@@ -25,6 +25,7 @@ from langchain_core.messages import (
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
 
+from deep_research_from_scratch.config import PRIMARY_MODEL, MAX_RESEARCHER_ITERATIONS, MAX_CONCURRENT_RESEARCHERS
 from deep_research_from_scratch.prompts import lead_researcher_prompt
 from deep_research_from_scratch.research_agent import researcher_agent
 from deep_research_from_scratch.state_multi_agent_supervisor import (
@@ -68,17 +69,17 @@ except ImportError:
 # ===== CONFIGURATION =====
 
 supervisor_tools = [ConductResearch, ResearchComplete, think_tool]
-supervisor_model = init_chat_model(model="anthropic:claude-sonnet-4-6")
+supervisor_model = init_chat_model(model=PRIMARY_MODEL)
 supervisor_model_with_tools = supervisor_model.bind_tools(supervisor_tools)
 
 # System constants
 # Maximum number of tool call iterations for individual researcher agents
 # This prevents infinite loops and controls research depth per topic
-max_researcher_iterations = 6 # Calls to think_tool + ConductResearch
+max_researcher_iterations = MAX_RESEARCHER_ITERATIONS # Calls to think_tool + ConductResearch
 
 # Maximum number of concurrent research agents the supervisor can launch
 # This is passed to the lead_researcher_prompt to limit parallel research tasks
-max_concurrent_researchers = 3
+max_concurrent_researchers = MAX_CONCURRENT_RESEARCHERS
 
 # ===== SUPERVISOR NODES =====
 

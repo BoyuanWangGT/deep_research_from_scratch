@@ -15,6 +15,7 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool, InjectedToolArg
 from tavily import TavilyClient
 
+from deep_research_from_scratch.config import SUMMARIZATION_MODEL, MAX_SEARCH_RESULTS
 from deep_research_from_scratch.state_research import Summary
 from deep_research_from_scratch.prompts import summarize_webpage_prompt
 
@@ -39,14 +40,14 @@ def get_current_dir() -> Path:
 
 # ===== CONFIGURATION =====
 
-summarization_model = init_chat_model(model="openai:gpt-4.1-mini")
+summarization_model = init_chat_model(model=SUMMARIZATION_MODEL)
 tavily_client = TavilyClient()
 
 # ===== SEARCH FUNCTIONS =====
 
 def tavily_search_multiple(
-    search_queries: List[str], 
-    max_results: int = 3, 
+    search_queries: List[str],
+    max_results: int = MAX_SEARCH_RESULTS,
     topic: Literal["general", "news", "finance"] = "general", 
     include_raw_content: bool = True, 
 ) -> List[dict]:
@@ -180,7 +181,7 @@ def format_search_output(summarized_results: dict) -> str:
 @tool(parse_docstring=True)
 def tavily_search(
     query: str,
-    max_results: Annotated[int, InjectedToolArg] = 3,
+    max_results: Annotated[int, InjectedToolArg] = MAX_SEARCH_RESULTS,
     topic: Annotated[Literal["general", "news", "finance"], InjectedToolArg] = "general",
 ) -> str:
     """Fetch results from Tavily search API with content summarization.

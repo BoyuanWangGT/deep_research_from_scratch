@@ -1,0 +1,20 @@
+# Model Configuration
+models:
+  # Model used for scoping, research, and supervisor coordination
+  primary_model: "openai:gpt-5-mini"
+  # Lighter model used to summarize/compress raw search results
+  summarization_model: "openai:gpt-5-mini"
+  # Max output tokens for research/report-writing calls
+  max_tokens: 32000
+
+# Agent Limits
+agent_limits:
+  # Max tool calls (think_tool + ConductResearch) per researcher iteration loop
+  max_researcher_iterations: 6
+  # Max research agents the supervisor can run in parallel
+  max_concurrent_researchers: 3
+
+# Research Configuration
+research:
+  # Max Tavily search results returned per query
+  max_search_results: 3
